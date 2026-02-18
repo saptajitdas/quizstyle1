@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>GK Master 2026</title>
+
+<style>
+body{
+    margin:0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(45deg,#141e30,#243b55);
+    color:white;
+    text-align:center;
+}
+
+header{
+    padding:40px;
+}
+
+h1{
+    font-size:40px;
+}
+
+input{
+    padding:15px;
+    width:280px;
+    border-radius:10px;
+    border:none;
+    font-size:16px;
+}
+
+button{
+    padding:12px 18px;
+    border:none;
+    border-radius:10px;
+    background:yellow;
+    font-weight:bold;
+    cursor:pointer;
+    margin:10px;
+}
+
+button:hover{
+    transform:scale(1.1);
+}
+
+.section{
+    display:none;
+    padding:30px;
+    animation:fade 0.5s ease-in;
+}
+
+.card{
+    background: rgba(255,255,255,0.1);
+    padding:20px;
+    margin:15px auto;
+    width:80%;
+    border-radius:15px;
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:scale(1.05);
+    background: rgba(255,255,255,0.2);
+}
+
+@keyframes fade{
+    from{opacity:0;}
+    to{opacity:1;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- HOME SECTION -->
+<div id="home">
+<header>
+<h1>🌍 GK Master 2026</h1>
+<p>Search Your Topic</p>
+
+<input type="text" id="searchInput" placeholder="Type Current Affair">
+<br>
+<button onclick="searchTopic()">Search</button>
+</header>
+</div>
+
+<!-- CURRENT AFFAIRS SECTION -->
+<div id="currentAffairs" class="section">
+
+<h1>🔥 Current Affairs 2026</h1>
+
+<div class="card">
+<h3>🛰 Science & Technology</h3>
+<p>ISRO Venus Mission (Shukrayaan), AI 2.0, Quantum Computing</p>
+</div>
+
+<div class="card">
+<h3>🛡 Defence</h3>
+<p>BrahMos-II, Hypersonic Missile Tests, Yudh Abhyas 2026</p>
+</div>
+
+<div class="card">
+<h3>🏆 Awards</h3>
+<p>Laureus Awards 2026, Bharat Ratna Honours</p>
+</div>
+
+<div class="card">
+<h3>⚽ Sports</h3>
+<p>FIFA World Cup 2026, Asian Games Highlights</p>
+</div>
+
+<div class="card">
+<h3>🌎 National & International</h3>
+<p>G20 Events, BRICS Expansion, Global Climate Summit</p>
+</div>
+
+<button onclick="goHome()">⬅ Back to Home</button>
+
+</div>
+
+<script>
+
+function searchTopic(){
+let input = document.getElementById("searchInput").value.toLowerCase().trim();
+
+if(input === "current affair" || input === "current affairs"){
+    document.getElementById("home").style.display = "none";
+    document.getElementById("currentAffairs").style.display = "block";
+}
+else{
+    alert("Topic not found! Try typing 'Current Affair'");
+}
+}
+
+function goHome(){
+    document.getElementById("home").style.display = "block";
+    document.getElementById("currentAffairs").style.display = "none";
+}
+
+</script>
+
+</body>
+</html>
